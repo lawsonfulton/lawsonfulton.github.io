@@ -5,11 +5,25 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Lawson Fulton</title>
   <meta name="description"
-    content="Lawson Fulton — Staff ML engineer focused on 3D perception and world reconstruction. I build production-scale vision models and generative 3D systems, with prior founding-engineer work at Augmenta and an M.Sc. from the DGP (University of Toronto). This page lists experience, education, publications, and links." />
+    content="Lawson Fulton — Sr. Staff Machine Learning Engineer at Tesla, leading teams that build real-world AI products at scale. Previously a founding engineer at Augmenta; M.Sc. from the University of Toronto's Dynamic Graphics Project." />
+  <!-- Link previews (X, LinkedIn, iMessage, Slack) -->
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://lawsonfulton.com/" />
+  <meta property="og:title" content="Lawson Fulton" />
+  <meta property="og:description" content="Sr. Staff Machine Learning Engineer at Tesla, leading teams that build real-world AI products at scale." />
+  <meta property="og:image" content="https://lawsonfulton.com/assets/avatar.jpg" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:site" content="@lawsonfulton" />
   <!-- Favicon -->
-  <link rel="icon" type="image/png" sizes="192x192" href="assets/icon-192.png" />
-  <link rel="icon" type="image/png" href="assets/icon.png" />
-  <meta name="theme-color" content="#ffffff" />
+  <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
+  <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png" />
+  <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
+  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
+  <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)" />
+  <script>
+    // Apply a saved theme choice before paint; otherwise follow the system setting.
+    try { var t = localStorage.getItem("theme"); if (t === "dark" || t === "light") document.documentElement.dataset.theme = t; } catch (e) {}
+  </script>
   <style>
     :root {
       --bg: #fff;
@@ -17,10 +31,38 @@
       --muted: #5b5b5b;
       --line: #e6e6e6;
       --link: #0b66ff;
+      --heading: #7a7a7a;
+      --logo-bg: transparent;
+      --logo-pad: 0px;
+      color-scheme: light;
       --maxw: 740px;
       --pad: 24px;
       --logo: 32px;
       /* logo size */
+    }
+    @media (prefers-color-scheme: dark) {
+      :root:not([data-theme="light"]) {
+        --bg: #0f1115;
+        --text: #e8e8e8;
+        --muted: #a0a4ab;
+        --line: #262a31;
+        --link: #6ea8ff;
+        --heading: #8b9099;
+        --logo-bg: #f4f4f5;
+        --logo-pad: 3px;
+        color-scheme: dark;
+      }
+    }
+    :root[data-theme="dark"] {
+      --bg: #0f1115;
+      --text: #e8e8e8;
+      --muted: #a0a4ab;
+      --line: #262a31;
+      --link: #6ea8ff;
+      --heading: #8b9099;
+      --logo-bg: #f4f4f5;
+      --logo-pad: 3px;
+      color-scheme: dark;
     }
 
     *{box-sizing:border-box}
@@ -36,14 +78,31 @@
 
     .wrap{max-width:var(--maxw); margin:0 auto; padding:calc(var(--pad) + 8px) var(--pad)}
     h1{margin:0 0 6px; font-size:clamp(28px,5vw,40px); line-height:1.15; letter-spacing:.2px}
-    .tag{margin:0 8px 12px 0; color:var(--muted)}
     h2{
       margin:28px 0 10px; font-size:12px; letter-spacing:.18em; text-transform:uppercase;
-      color:#7a7a7a;
+      color:var(--heading);
     }
     p{margin:0 0 12px}
     hr{border:0; height:1px; background:var(--line); margin:22px 0}
     .muted{color:var(--muted)}
+
+    /* Header row with theme toggle */
+    .head-row{display:flex; align-items:flex-start; justify-content:space-between; gap:12px}
+    .theme-toggle{
+      flex:none; margin-top:6px; width:36px; height:36px; display:grid; place-items:center;
+      border:1px solid var(--line); border-radius:999px; background:transparent; color:var(--muted);
+      cursor:pointer; padding:0;
+    }
+    .theme-toggle:hover{color:var(--text); border-color:var(--muted)}
+    .theme-toggle:focus-visible{outline:2px solid var(--link); outline-offset:2px}
+    .theme-toggle svg{width:18px; height:18px}
+    .theme-toggle .sun{display:none}
+    :root[data-theme="dark"] .theme-toggle .sun{display:block}
+    :root[data-theme="dark"] .theme-toggle .moon{display:none}
+    @media (prefers-color-scheme: dark){
+      :root:not([data-theme="light"]) .theme-toggle .sun{display:block}
+      :root:not([data-theme="light"]) .theme-toggle .moon{display:none}
+    }
 
     /* Social links (X, LinkedIn, Email, GitHub) */
     .links{display:flex; flex-wrap:wrap; gap:14px; margin:6px 0 16px}
@@ -56,15 +115,21 @@
     .logo{
       width:var(--logo); height:var(--logo);
       object-fit:contain; display:block; /* full color */
+      background:var(--logo-bg); border-radius:6px; padding:var(--logo-pad);
     }
     .role{font-weight:600}
-    .org{margin-left:.35rem}
-    .when{color:var(--muted)}
+    .when{color:var(--muted); font-size:14px; font-variant-numeric:tabular-nums}
     .sub{margin-top:2px; color:var(--muted)}
+
+    /* Role progression within one company */
+    .roles{list-style:none; margin:8px 0 0; padding:0 0 0 14px; border-left:2px solid var(--line);
+      display:grid; gap:10px}
+    .roles .role{font-weight:600}
 
     /* Publications */
     .pubs{margin:0; padding:0; list-style:none; display:grid; gap:10px}
     .pubs li strong{font-weight:600}
+    .inline-links{margin-top:6px}
     .inline-links a{margin-right:14px}
   </style>
 </head>
@@ -72,8 +137,13 @@
   <main class="wrap">
     <!-- Header -->
     <header>
-      <h1>Lawson Fulton</h1>
-      <p class="tag">Machine Learning • Graphics • 3D Vision</p>
+      <div class="head-row">
+        <h1>Lawson Fulton</h1>
+        <button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
+          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
+          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
+        </button>
+      </div>
       <div class="links">
         <a href="https://x.com/lawsonfulton" target="_blank" rel="noopener noreferrer">X</a>
         <a href="https://www.linkedin.com/in/lawsonfulton/" target="_blank" rel="noopener noreferrer">LinkedIn</a>
@@ -86,8 +156,7 @@
     <section aria-labelledby="expertise">
       <h2 id="expertise">Expertise</h2>
       <p>
-        I build production ML systems for 3D perception and world reconstruction—shipping research to real products at
-        scale.
+        Leading teams that build real-world AI products at scale.
       </p>
     </section>
 
@@ -103,10 +172,41 @@
             <img class="logo" src="assets/logos/tesla.svg" alt="Tesla logo" width="32" height="32" />
           </a>
           <div>
-            <div><span class="role">Staff Machine Learning Engineer</span><span class="org"> — Tesla AI</span></div>
-            <div class="when">2023 – present</div>
-            <div class="sub">Lead work on 3D world reconstruction and large-scale vision models—shipped to millions of
-              vehicles.</div>
+            <div><span class="role">Tesla AI</span></div>
+            <div class="when">2023–present</div>
+            <ul class="roles">
+              <li>
+                <div class="role">Sr. Staff Autopilot Machine Learning Engineer</div>
+                <div class="when">May 2026 – present</div>
+                <div class="sub">Working on Robotaxi, and leading development for <a href="https://x.com/aelluswamy/status/2124229978560835880" target="_blank" rel="noopener noreferrer">Tesla Reality View</a>.</div>
+              </li>
+              <li>
+                <div class="role">Staff Autopilot Machine Learning Engineer</div>
+                <div class="when">Nov 2025 – May 2026</div>
+                <div class="sub">Building Tesla's <a href="https://x.com/lawsonfulton/status/1981650920179163500" target="_blank" rel="noopener noreferrer">3D foundation model</a> for FSD and Optimus.</div>
+              </li>
+              <li>
+                <div class="role">Sr. Autopilot Machine Learning Engineer</div>
+                <div class="when">Feb 2024 – Nov 2025</div>
+                <div class="sub"><a href="https://x.com/Tesla/status/1785406659390566477" target="_blank" rel="noopener noreferrer">Vision Autopark</a>, FSD perception.</div>
+              </li>
+              <li>
+                <div class="role">Autopilot Machine Learning Engineer</div>
+                <div class="when">Jan 2023 – Feb 2024</div>
+                <div class="sub"><a href="https://x.com/Tesla/status/1743701415208403092" target="_blank" rel="noopener noreferrer">High Fidelity Vision Park Assist</a>.</div>
+              </li>
+            </ul>
+          </div>
+        </li>
+
+        <li class="item">
+          <a class="logo-link" href="https://www.linkedin.com/company/79022108/" target="_blank" rel="noopener noreferrer"
+            aria-label="fulton.ai">
+            <img class="logo" src="assets/logos/fulton-ai.png" alt="fulton.ai logo" width="32" height="32" />
+          </a>
+          <div>
+            <div><span class="role">Independent Software Consultant</span> <span class="org">—&nbsp;fulton.ai</span></div>
+            <div class="when">2021–2023</div>
           </div>
         </li>
 
@@ -115,9 +215,10 @@
             <img class="logo" src="assets/logos/augmenta.jpeg" alt="Augmenta logo" width="32" height="32" />
           </a>
           <div>
-            <div><span class="role">Founding Engineer</span><span class="org"> — Augmenta</span></div>
-            <div class="when">2020 – 2022</div>
-            <div class="sub">Built generative 3D design &amp; geometry-processing systems for automated electrical design.</div>
+            <div><span class="role">Senior Computational Scientist</span> <span class="org">—&nbsp;Augmenta</span></div>
+            <div class="when">2020–2021</div>
+            <div class="sub">Founding engineer and acting technical lead of an 8-person team; built a cloud-based 3D
+              generative-design system from scratch.</div>
           </div>
         </li>
 
@@ -128,7 +229,7 @@
             <img class="logo" src="assets/logos/mesh.png" alt="Mesh Consultants logo" width="32" height="32" />
           </a>
           <div>
-            <div><span class="role">Technical Lead</span><span class="org"> — Mesh Consultants Inc.</span></div>
+            <div><span class="role">Technical Lead</span> <span class="org">—&nbsp;Mesh Consultants Inc.</span></div>
             <div class="when">2018–2019</div>
             <div class="sub">Computational geometry &amp; simulation consulting across architecture and engineering projects.
             </div>
@@ -140,8 +241,9 @@
             <img class="logo" src="assets/logos/dropbox.svg" alt="Dropbox logo" width="32" height="32" />
           </a>
           <div>
-            <div><span class="role">Software Engineer</span><span class="org"> — Dropbox</span></div>
+            <div><span class="role">Software Engineer</span> <span class="org">—&nbsp;Dropbox</span></div>
             <div class="when">2015–2017</div>
+            <div class="sub">Teams Platform, full stack.</div>
           </div>
         </li>
 
@@ -151,9 +253,22 @@
             <img class="logo" src="assets/logos/interns.png" alt="Internships logo" width="32" height="32" />
           </a>
           <div>
-            <div><span class="role">Internships</span><span class="org"> — Autodesk Research, LinkedIn</span></div>
+            <div><span class="role">Internships</span> <span class="org">—&nbsp;Autodesk Research, LinkedIn</span></div>
             <div class="when">2011–2014</div>
           </div>
+        </li>
+      </ul>
+    </section>
+
+    <hr>
+
+    <!-- Awards -->
+    <section aria-labelledby="awards">
+      <h2 id="awards">Awards</h2>
+      <ul class="pubs">
+        <li>
+          <strong><a href="https://qnx.software/en/press-release/2026/motortrend-announces-winners-of-the-fourth-annual-software-defined-vehicle-innovator-awards" target="_blank" rel="noopener noreferrer">MotorTrend Software-Defined Vehicle Innovator Award</a></strong><br>
+          <span class="muted">Expert category, 2026 — presented at CES.</span>
         </li>
       </ul>
     </section>
@@ -170,9 +285,9 @@
             <img class="logo" src="assets/logos/toronto.svg" alt="University of Toronto logo" width="32" height="32" />
           </a>
           <div>
-            <div><span class="role">M.Sc., Computer Science</span><span class="org"> — University of Toronto</span></div>
+            <div><span class="role">M.Sc., Computer Science</span> <span class="org">—&nbsp;University of Toronto</span></div>
             <div class="when">2017–2019</div>
-            <div class="sub">Dynamic Graphics Project (DGP); advisors: Alec Jacobson, David I.W. Levin.</div>
+            <div class="sub">Machine learning &amp; computer graphics. Dynamic Graphics Project (DGP); advisors: Alec Jacobson, David I.W. Levin.</div>
           </div>
         </li>
         <li class="item">
@@ -181,10 +296,10 @@
             <img class="logo" src="assets/logos/waterloo.png" alt="University of Waterloo logo" width="32" height="32" />
           </a>
           <div>
-            <div><span class="role">B.Math, Honours Computer Science</span><span class="org"> — University of Waterloo</span>
+            <div><span class="role">B.Math, Honours Computer Science</span> <span class="org">—&nbsp;University of Waterloo</span>
             </div>
             <div class="when">2010–2015</div>
-            <div class="sub">Co-op program.</div>
+            <div class="sub">Co-op program; exchange term at Nanjing University of Aeronautics and Astronautics.</div>
           </div>
         </li>
       </ul>
@@ -200,7 +315,7 @@
           <strong>Latent-space Dynamics for Reduced Deformable Simulation</strong><br>
           <span class="muted">Computer Graphics Forum (Eurographics), 2019 — Lawson Fulton, Vismay Modi, David Duvenaud, David
             I.W. Levin, Alec Jacobson.</span>
-          <div class="inline-links" style="margin-top:6px">
+          <div class="inline-links">
             <a href="https://www.dgp.toronto.edu/projects/latent-space-dynamics/latent-space-dynamics-for-reduced-deformable-simulation-eurographics-2019-fulton-et-al.pdf"
               target="_blank" rel="noopener noreferrer">Paper (PDF)</a>
             <a href="https://github.com/lawsonfulton/AutoDef" target="_blank" rel="noopener noreferrer">Code</a>
@@ -211,5 +326,15 @@
       </ul>
     </section>
   </main>
+  <script>
+    document.querySelector(".theme-toggle").addEventListener("click", function () {
+      var root = document.documentElement;
+      var isDark = root.dataset.theme ? root.dataset.theme === "dark"
+        : window.matchMedia("(prefers-color-scheme: dark)").matches;
+      var next = isDark ? "light" : "dark";
+      root.dataset.theme = next;
+      try { localStorage.setItem("theme", next); } catch (e) {}
+    });
+  </script>
   </body>
 </html>
