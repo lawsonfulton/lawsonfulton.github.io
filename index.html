@@ -18,12 +18,8 @@
   <link rel="icon" type="image/png" sizes="192x192" href="assets/favicon-192.png" />
   <link rel="icon" type="image/png" sizes="64x64" href="assets/favicon.png" />
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png" />
-  <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme: light)" />
-  <meta name="theme-color" content="#0f1115" media="(prefers-color-scheme: dark)" />
-  <script>
-    // Apply a saved theme choice before paint; otherwise follow the system setting.
-    try { var t = localStorage.getItem("theme"); if (t === "dark" || t === "light") document.documentElement.dataset.theme = t; } catch (e) {}
-  </script>
+  <meta name="theme-color" content="#06070a" />
+  <meta name="theme-color" content="#06070a" />
   <style>
     :root {
       --bg: #fff;
@@ -132,17 +128,227 @@
     .inline-links{margin-top:6px}
     .inline-links a{margin-right:14px}
   </style>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@300..600&family=Geist+Mono:wght@400;500&display=swap" />
+  <style>
+    /* ===== Glass proposal ===== */
+    :root:root:root{
+      --bg:#06070a;
+      --text:rgba(255,255,255,.92);
+      --muted:rgba(226,232,255,.58);
+      --faint:rgba(226,232,255,.36);
+      --line:rgba(255,255,255,.07);
+      --link:#fff;
+      --heading:rgba(226,232,255,.40);
+      --accent:#8ab4ff;
+      --accent-2:#7cf3e1;
+      --logo-bg:rgba(255,255,255,.045);
+      --logo-pad:7px;
+      --sans:"Geist",Inter,system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+      --mono:"Geist Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+      color-scheme:dark;
+    }
+    ::selection{background:rgba(138,180,255,.28)}
+    body{font-family:var(--sans); font-size:15px; line-height:1.6; letter-spacing:-.006em; background:var(--bg)}
+
+    /* ambient light + fading grid */
+    body::before{content:""; position:fixed; inset:-15vmax; z-index:-2; pointer-events:none;
+      background:
+        radial-gradient(34vmax 22vmax at 30% 4%, rgba(80,112,255,.30), transparent 62%),
+        radial-gradient(26vmax 22vmax at 74% 52%, rgba(150,96,255,.24), transparent 64%),
+        radial-gradient(26vmax 20vmax at 30% 78%, rgba(24,200,180,.16), transparent 64%),
+        radial-gradient(40vmax 22vmax at 55% 112%, rgba(80,112,255,.18), transparent 62%);
+      filter:blur(24px)}
+    body::after{content:""; position:fixed; inset:0; z-index:-1; pointer-events:none;
+      background-image:linear-gradient(rgba(255,255,255,.04) 1px, transparent 1px),
+                       linear-gradient(90deg, rgba(255,255,255,.04) 1px, transparent 1px);
+      background-size:56px 56px; background-position:center top;
+      -webkit-mask-image:radial-gradient(ellipse 75% 60% at 50% 0%, #000 25%, transparent 78%);
+              mask-image:radial-gradient(ellipse 75% 60% at 50% 0%, #000 25%, transparent 78%)}
+
+    .wrap{max-width:780px; padding:84px 24px 112px}
+    hr{display:none}
+    .theme-toggle{display:none}
+
+    /* header */
+    h1{font-weight:500; font-size:clamp(38px,6.4vw,56px); line-height:1.04; letter-spacing:-.04em; margin:0;
+       background:linear-gradient(180deg,#fff 35%,rgba(255,255,255,.55)); -webkit-background-clip:text; background-clip:text; color:transparent}
+    .links{gap:8px 22px; margin:22px 0 0; font-family:var(--mono); font-size:11.5px; letter-spacing:.14em; text-transform:uppercase}
+    .links a{color:var(--muted); transition:color .2s, text-shadow .2s}
+    .links a[target]::after{content:"\2197"; margin-left:5px; opacity:.55; letter-spacing:0}
+    .links a:hover,.links a:focus{color:#fff; text-decoration:none; text-shadow:0 0 14px rgba(138,180,255,.7)}
+
+    /* section labels */
+    h2{font-family:var(--mono); font-size:11px; font-weight:500; letter-spacing:.18em; text-transform:uppercase;
+       color:var(--heading); margin:0 0 20px; display:flex; align-items:center; gap:14px}
+    h2::after{content:""; flex:1; height:1px; background:linear-gradient(90deg, rgba(255,255,255,.10), transparent)}
+
+    /* statement */
+    main > section[aria-labelledby="expertise"]{margin:64px 0 36px}
+    #expertise + p{font-size:clamp(22px,3.4vw,30px); font-weight:400; line-height:1.28; letter-spacing:-.025em; color:var(--text); margin:0}
+
+    /* glass panels */
+    main > section:not([aria-labelledby="expertise"]){
+      position:relative; margin-top:16px; padding:28px 30px 30px; border-radius:22px;
+      background:linear-gradient(180deg, rgba(255,255,255,.05), rgba(255,255,255,.012));
+      border:1px solid rgba(255,255,255,.075);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.06), 0 40px 90px -50px rgba(0,0,0,.9);
+      -webkit-backdrop-filter:blur(28px) saturate(170%); backdrop-filter:blur(28px) saturate(170%)}
+    main > section:not([aria-labelledby="expertise"])::before{content:""; position:absolute; top:-1px; left:28px; right:28px; height:1px;
+      background:linear-gradient(90deg, transparent, rgba(255,255,255,.38), transparent)}
+
+    /* entries */
+    .items{gap:24px}
+    .item{gap:16px}
+    .logo{width:40px; height:40px; border-radius:11px; border:1px solid rgba(255,255,255,.07);
+          opacity:.88; transition:opacity .2s, border-color .2s, box-shadow .2s}
+    .logo[src$="augmenta.png"]{padding:4px}
+    .item:hover .logo{opacity:1; border-color:rgba(138,180,255,.35); box-shadow:0 0 18px -4px rgba(138,180,255,.45)}
+    .role{font-weight:500; color:var(--text); letter-spacing:-.01em}
+    .org{color:var(--muted)}
+    .when{font-family:var(--mono); font-size:11.5px; letter-spacing:.04em; color:var(--faint); font-variant-numeric:tabular-nums}
+    .sub{color:var(--muted); font-size:14.5px; margin-top:4px}
+
+    /* dates on the right, like a well-set CV */
+    @media (min-width:640px){
+      .item > div, .roles li{display:grid; grid-template-columns:1fr auto; column-gap:24px; align-items:baseline}
+      .item > div > *, .roles li > *{grid-column:1}
+      .item > div > .when, .roles li > .when{grid-column:2; grid-row:1; white-space:nowrap}
+      .item > div > .sub, .item > div > .roles, .roles li > .sub{grid-column:1 / -1}
+    }
+
+    /* inline links: luminous hairline underline */
+    main a:not(.logo-link){color:var(--text); text-decoration:none;
+      background-image:linear-gradient(90deg, var(--accent), var(--accent-2)); background-repeat:no-repeat;
+      background-size:100% 1px; background-position:0 100%; padding-bottom:1px; transition:color .2s, text-shadow .2s, background-size .3s}
+    main a:not(.logo-link):hover, main a:not(.logo-link):focus{color:#fff; text-decoration:none; text-shadow:0 0 16px rgba(124,243,225,.45)}
+    .links a{background:none!important; padding:0}
+
+    /* Tesla timeline */
+    .roles{border-left:0; padding-left:24px; margin-top:18px; gap:18px; position:relative}
+    .roles::before{content:""; position:absolute; left:4px; top:9px; bottom:9px; width:1px;
+      background:linear-gradient(180deg, var(--accent-2), rgba(138,180,255,.35) 30%, rgba(255,255,255,.06))}
+    .roles li{position:relative}
+    .roles li::before{content:""; position:absolute; left:-23.5px; top:7px; width:8px; height:8px; border-radius:50%;
+      background:#1a1d25; border:1px solid rgba(255,255,255,.28)}
+    .roles li:first-child::before{background:var(--accent-2); border-color:transparent;
+      box-shadow:0 0 0 4px rgba(124,243,225,.12), 0 0 14px 2px rgba(124,243,225,.55); animation:pulse 3.2s ease-in-out infinite}
+    @keyframes pulse{50%{box-shadow:0 0 0 6px rgba(124,243,225,.06), 0 0 22px 4px rgba(124,243,225,.35)}}
+    @media (prefers-reduced-motion:reduce){.roles li:first-child::before{animation:none}}
+    .roles .role{font-weight:500}
+
+    /* awards & publications */
+    .pubs{gap:14px}
+    .pubs li strong{font-weight:500}
+    .pubs .muted{font-size:14.5px}
+    .inline-links{margin-top:10px; display:flex; flex-wrap:wrap; gap:8px 18px; font-family:var(--mono); font-size:11.5px; letter-spacing:.12em; text-transform:uppercase}
+    .inline-links a{margin:0}
+    .inline-links a::after{content:"\2197"; margin-left:5px; opacity:.55; letter-spacing:0}
+
+    @media (max-width:640px){
+      .wrap{padding:48px 16px 72px}
+      main > section[aria-labelledby="expertise"]{margin:44px 0 28px}
+      main > section:not([aria-labelledby="expertise"]){padding:22px 18px 24px; border-radius:18px}
+      .when{margin-top:2px}
+    }
+  </style>
+
+  <style>
+    /* ===== Glass proposal: headshot ===== */
+    header{display:grid; grid-template-columns:1fr auto; column-gap:28px; align-items:center}
+    header .head-row, header .links{grid-column:1}
+    header .avatar{grid-column:2; grid-row:1 / span 2; width:112px; height:112px; border-radius:50%;
+      object-fit:cover; object-position:50% 35%;
+      box-shadow:
+        0 0 0 1px rgba(255,255,255,.16),
+        0 0 0 7px rgba(255,255,255,.035),
+        0 0 0 8px rgba(255,255,255,.07),
+        0 22px 60px -14px rgba(110,150,255,.55)}
+    @media (max-width:640px){
+      header{column-gap:18px}
+      header .links{grid-column:1 / -1}
+      header .avatar{grid-row:1; width:76px; height:76px;
+        box-shadow:0 0 0 1px rgba(255,255,255,.16), 0 0 0 5px rgba(255,255,255,.035), 0 0 0 6px rgba(255,255,255,.07), 0 16px 40px -12px rgba(110,150,255,.5)}
+    }
+  </style>
+
+  <style>
+    /* ===== Quieter pass ===== */
+    body::before{background:
+      radial-gradient(42vmax 26vmax at 32% -2%, rgba(80,112,255,.17), transparent 66%),
+      radial-gradient(28vmax 22vmax at 78% 55%, rgba(130,110,255,.13), transparent 66%)}
+    body::after{display:none}
+
+    h1{background:none; color:rgba(255,255,255,.95); -webkit-background-clip:border-box; background-clip:border-box; font-weight:500}
+    .links{font-family:var(--sans); font-size:14px; letter-spacing:0; text-transform:none; gap:6px 22px; margin-top:16px}
+    .links a[target]::after{content:none}
+    .links a:hover,.links a:focus{text-shadow:none; color:var(--text)}
+
+    #expertise + p{font-size:clamp(17px,2.2vw,19px); line-height:1.5; letter-spacing:-.01em; color:rgba(255,255,255,.84)}
+    main > section[aria-labelledby="expertise"]{margin:56px 0 32px}
+
+    h2{color:rgba(226,232,255,.36); margin-bottom:18px}
+    h2::after{content:none}
+
+    main a:not(.logo-link){background-image:none; padding-bottom:0; text-decoration:underline;
+      text-decoration-color:rgba(255,255,255,.22); text-decoration-thickness:1px; text-underline-offset:3px}
+    main a:not(.logo-link):hover, main a:not(.logo-link):focus{text-shadow:none; text-decoration-color:rgba(255,255,255,.75)}
+    main .links a{text-decoration:none; color:var(--muted)}
+    .inline-links{font-family:var(--sans); font-size:14px; letter-spacing:0; text-transform:none}
+    .inline-links a::after{content:none}
+
+    .roles::before{background:linear-gradient(180deg, rgba(255,255,255,.26), rgba(255,255,255,.05))}
+    .roles li:first-child::before{animation:none; background:rgba(225,232,255,.9); border-color:transparent;
+      box-shadow:0 0 0 3px rgba(225,232,255,.08)}
+
+    .logo{border:0; background:rgba(255,255,255,.04); opacity:.82}
+    .item:hover .logo{box-shadow:none; opacity:.95}
+
+    header .avatar{box-shadow:0 0 0 1px rgba(255,255,255,.14), 0 14px 40px -18px rgba(0,0,0,.9)}
+
+    /* single glass panel, sections divided by hairlines */
+    .panel{position:relative; border-radius:22px;
+      background:linear-gradient(180deg, rgba(255,255,255,.04), rgba(255,255,255,.012));
+      border:1px solid rgba(255,255,255,.07);
+      box-shadow:inset 0 1px 0 rgba(255,255,255,.05), 0 40px 90px -50px rgba(0,0,0,.9);
+      -webkit-backdrop-filter:blur(28px) saturate(150%); backdrop-filter:blur(28px) saturate(150%)}
+    .panel::before{content:""; position:absolute; top:-1px; left:28px; right:28px; height:1px;
+      background:linear-gradient(90deg, transparent, rgba(255,255,255,.28), transparent)}
+    .panel > section{padding:28px 30px 30px}
+    .panel > section ~ section{border-top:1px solid rgba(255,255,255,.06)}
+
+    @media (max-width:640px){
+      header .avatar{box-shadow:0 0 0 1px rgba(255,255,255,.14), 0 10px 30px -14px rgba(0,0,0,.9)}
+      .panel{border-radius:18px}
+      .panel > section{padding:22px 18px 24px}
+      main > section[aria-labelledby="expertise"]{margin:40px 0 26px}
+    }
+  </style>
+
+  <style>
+    /* ===== Color logos on dark ===== */
+    .logo{opacity:.95}
+    .item:hover .logo{opacity:1}
+    /* square, opaque logos fill the tile like app icons */
+    .logo[src$="augmenta.jpeg"], .logo[src$="fulton-ai.png"]{padding:0}
+  </style>
+
+  <style>
+    /* ===== Colored link underlines ===== */
+    main a:not(.logo-link){text-decoration-color:rgba(122,162,255,.55)}
+    main a:not(.logo-link):hover, main a:not(.logo-link):focus{color:#c3d3ff; text-decoration-color:#7aa2ff}
+    main .links a:hover, main .links a:focus{color:#c3d3ff}
+  </style>
 </head>
 <body>
   <main class="wrap">
     <!-- Header -->
     <header>
+      <img class="avatar" src="assets/headshot.jpg" alt="Lawson Fulton" width="112" height="112" />
       <div class="head-row">
         <h1>Lawson Fulton</h1>
-        <button class="theme-toggle" type="button" aria-label="Toggle dark mode" title="Toggle dark mode">
-          <svg class="moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 12.8A9 9 0 1 1 11.2 3a7 7 0 0 0 9.8 9.8z"/></svg>
-          <svg class="sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.9 4.9l1.4 1.4M17.7 17.7l1.4 1.4M2 12h2M20 12h2M4.9 19.1l1.4-1.4M17.7 6.3l1.4-1.4"/></svg>
-        </button>
       </div>
       <div class="links">
         <a href="https://x.com/lawsonfulton" target="_blank" rel="noopener noreferrer">X</a>
@@ -162,6 +368,7 @@
 
     <hr>
 
+    <div class="panel">
     <!-- Experience -->
     <section aria-labelledby="experience">
       <h2 id="experience">Experience</h2>
@@ -226,7 +433,7 @@
           <a class="logo-link" href="https://www.linkedin.com/company/mesh-consultants-inc/" target="_blank"
             rel="noopener noreferrer"
             aria-label="Mesh Consultants Inc.">
-            <img class="logo" src="assets/logos/mesh.png" alt="Mesh Consultants logo" width="32" height="32" />
+            <img class="logo" src="assets/logos/ondark/mesh.png" alt="Mesh Consultants logo" width="32" height="32" />
           </a>
           <div>
             <div><span class="role">Technical Lead</span> <span class="org">—&nbsp;Mesh Consultants Inc.</span></div>
@@ -282,7 +489,7 @@
         <li class="item">
           <a class="logo-link" href="https://www.utoronto.ca/" target="_blank" rel="noopener noreferrer"
             aria-label="University of Toronto">
-            <img class="logo" src="assets/logos/toronto.svg" alt="University of Toronto logo" width="32" height="32" />
+            <img class="logo" src="assets/logos/ondark/toronto.svg" alt="University of Toronto logo" width="32" height="32" />
           </a>
           <div>
             <div><span class="role">M.Sc., Computer Science</span> <span class="org">—&nbsp;University of Toronto</span></div>
@@ -325,16 +532,7 @@
           </li>
       </ul>
     </section>
+    </div>
   </main>
-  <script>
-    document.querySelector(".theme-toggle").addEventListener("click", function () {
-      var root = document.documentElement;
-      var isDark = root.dataset.theme ? root.dataset.theme === "dark"
-        : window.matchMedia("(prefers-color-scheme: dark)").matches;
-      var next = isDark ? "light" : "dark";
-      root.dataset.theme = next;
-      try { localStorage.setItem("theme", next); } catch (e) {}
-    });
-  </script>
   </body>
 </html>
